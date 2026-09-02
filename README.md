@@ -11,6 +11,14 @@ learning**, with **Grad-CAM** explanations for every prediction.
 ![Backbone](https://img.shields.io/badge/backbone-4-Model%20Benchmark-BDE8F5)
 ![Status](https://img.shields.io/badge/status-Milestone%203%20(Training%20Benchmark)-1C4D8D)
 
+## Live Demo
+
+[![Open Live App](https://img.shields.io/badge/Open-Live%20Demo-0F2854?style=for-the-badge)](https://ahmedkhaledalfky407-glitch-ai-powered-oral-disease-detection-system.streamlit.app)
+
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ahmedkhaledalfky407-glitch/AI-Powered-Oral-Disease-Detection-System)
+
+> Use the Live Demo link to open the deployed Streamlit dashboard directly in the browser.
+
 ---
 
 ## Project Overview
