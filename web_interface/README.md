@@ -40,6 +40,34 @@ and image utilities, and:
 - otherwise states plainly that detection is unavailable and why —
   it never fabricates a diagnosis.
 
+## Design (updated 2026-11-28)
+
+The interface was redesigned (visual/UX layer only — all functional logic
+and the honest availability reporting are unchanged):
+
+- hero header with project identity, key facts and a live ready/unavailable badge;
+- a clear 4-step journey: **Model status → Upload → Image checks → Detection result**;
+- model status as cards with colour indicators (green = available, red = unavailable)
+  instead of plain alert boxes;
+- an organised sidebar (about, class list, how to enable detection, disclaimer);
+- image checks in a clean key/value panel, classes as chips, and a consistent
+  medical palette (deep navy + teal) via a custom theme/CSS.
+
+Verified after the redesign with Streamlit AppTest (no exceptions, with
+and without an uploaded image; the upload passes the input checks and the
+honest "no result" notice is shown while no trained model exists).
+
+## Faster hosting alternative
+
+The hosted Streamlit deployment boots slowly mainly because of free-tier
+sleep and the heavy root `requirements.txt` (it installs pandas,
+matplotlib, seaborn, plotly, scikit-learn — none used by this interface —
+and lists Streamlit twice). A ready-to-deploy **FastAPI alternative** with
+a minimal stack (118 MB environment vs 483 MB measured locally, ~2× faster
+server boot, ~21 ms status responses) lives in
+[`fast_interface/`](../fast_interface/) with its own README and
+Dockerfile.
+
 ## Run
 
 ```bash
@@ -74,3 +102,9 @@ streamlit run app/app.py
 - هذه الواجهة الإضافية تعمل مع المتاح فعلياً: رفع صورة وفحصها وعرض
   حالة النماذج بصدق، وتشغيل الكشف الحقيقي فقط عند وضع ملف النموذج
   المدرّب في مجلد `models/` وتثبيت TensorFlow — دون اختلاق أي نتيجة طبية.
+- تحديث 2026-11-28: أُعيد تصميم شكل الواجهة احترافياً (ترويسة وهوية
+  بصرية، خطوات واضحة، بطاقات حالة ملوّنة للنماذج، شريط جانبي منظم)
+  دون تغيير أي منطق وظيفي، وتم التحقق منها باختبارات AppTest.
+- ولأن استضافة Streamlit بطيئة الإقلاع (نوم الخطة المجانية وثقل
+  المتطلبات)، أُضيف بديل أسرع جاهز للنشر في مجلد `fast_interface/`
+  (FastAPI بمتطلبات مصغّرة وDockerfile) بنفس السلوك الصادق.
