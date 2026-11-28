@@ -266,7 +266,52 @@ def inject_styles() -> None:
         from {{ opacity: 0; transform: translateY(12px); }}
         to {{ opacity: 1; transform: translateY(0); }}
     }}
-    [data-testid="stMain"] {{ animation: ovFadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    /* Page transition: fade + slide + a whisper of scale on every navigation */
+    @keyframes ovPageIn {{
+        from {{ opacity: 0; transform: translateY(14px) scale(0.998); }}
+        to {{ opacity: 1; transform: translateY(0) scale(1); }}
+    }}
+    /* fill: backwards (not both) so no permanent transform stays on these
+       structural containers after the entrance has played. */
+    [data-testid="stMain"] {{ animation: ovPageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }}
+
+    /* ---------- Sidebar entrance + live model-status pulse ---------- */
+    [data-testid="stSidebar"] {{
+        animation: ovSidebarIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }}
+    @keyframes ovSidebarIn {{
+        from {{ opacity: 0; transform: translateX(-10px); }}
+        to {{ opacity: 1; transform: translateX(0); }}
+    }}
+    /* The sidebar's bordered card is the Active-model card: give it a
+       breathing glow and a live status dot with an expanding pulse ring. */
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {{
+        position: relative;
+        animation: ovFadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+                   ovCardBreath 4.5s ease-in-out 1.2s infinite;
+    }}
+    @keyframes ovCardBreath {{
+        0%, 100% {{ box-shadow: var(--ov-shadow-soft); }}
+        50% {{ box-shadow: var(--ov-shadow-soft), 0 0 0 3px rgba(29, 111, 184, 0.06), 0 10px 26px rgba(29, 111, 184, 0.12); }}
+    }}
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"]::after {{
+        content: "";
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #17B978;
+        box-shadow: 0 0 0 0 rgba(23, 185, 120, 0.45);
+        animation: ovStatusPulse 2.4s ease-out infinite;
+        pointer-events: none;
+    }}
+    @keyframes ovStatusPulse {{
+        0% {{ box-shadow: 0 0 0 0 rgba(23, 185, 120, 0.45); }}
+        70% {{ box-shadow: 0 0 0 8px rgba(23, 185, 120, 0); }}
+        100% {{ box-shadow: 0 0 0 0 rgba(23, 185, 120, 0); }}
+    }}
 
     /* ---------- Modern interactive cards ---------- */
     [data-testid="stVerticalBlockBorderWrapper"] {{
@@ -475,7 +520,10 @@ def inject_styles() -> None:
         object-fit: cover;
         object-position: center 38%;
         display: block;
-        transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        /* Mouse parallax: --ov-px/--ov-py are set by the motion layer.
+           The constant 1.06 scale keeps edges covered while shifting. */
+        transform: translate3d(calc(var(--ov-px, 0) * -10px), calc(var(--ov-py, 0) * -8px), 0) scale(1.06);
+        transition: transform 0.45s ease-out;
     }}
     [data-testid="stKey-ov_about_media"] img {{
         width: 100%;
@@ -485,9 +533,50 @@ def inject_styles() -> None:
         display: block;
         transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }}
-    [data-testid="stKey-ov_hero_media"]:hover img,
     [data-testid="stKey-ov_about_media"]:hover img {{
         transform: scale(1.03);
+    }}
+    /* ---------- Hero stage: drifting mesh light + periodic scan sweep ---------- */
+    [data-testid="stKey-ov_hero_media"] {{
+        position: relative;
+        --ov-px: 0;
+        --ov-py: 0;
+    }}
+    [data-testid="stKey-ov_hero_media"]::before {{
+        content: "";
+        position: absolute;
+        inset: -6%;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            radial-gradient(420px 200px at 18% 20%, rgba(46, 134, 201, 0.20) 0%, transparent 65%),
+            radial-gradient(380px 220px at 82% 78%, rgba(14, 149, 148, 0.18) 0%, transparent 65%),
+            radial-gradient(300px 160px at 65% 15%, rgba(255, 255, 255, 0.16) 0%, transparent 60%);
+        mix-blend-mode: screen;
+        animation: ovMeshFloat 12s ease-in-out infinite alternate;
+    }}
+    @keyframes ovMeshFloat {{
+        from {{ transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.75; }}
+        to {{ transform: translate3d(1.5%, 1.5%, 0) scale(1.06); opacity: 1; }}
+    }}
+    [data-testid="stKey-ov_hero_media"]::after {{
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 11%;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(180deg, transparent, rgba(120, 200, 255, 0.20) 45%, rgba(255, 255, 255, 0.50) 50%, rgba(120, 200, 255, 0.20) 55%, transparent);
+        transform: translateY(-130%);
+        animation: ovHeroScan 6.5s ease-in-out infinite;
+    }}
+    @keyframes ovHeroScan {{
+        0%, 55% {{ transform: translateY(-130%); opacity: 0; }}
+        62% {{ opacity: 1; }}
+        90% {{ transform: translateY(960%); opacity: 1; }}
+        97%, 100% {{ transform: translateY(960%); opacity: 0; }}
     }}
     [data-testid="stKey-ov_mission_media"] {{
         border-radius: 12px;
@@ -537,12 +626,110 @@ def inject_styles() -> None:
         color: var(--ov-text);
     }}
 
+    /* ---------- Motion layer: scroll reveal (classes driven by JS) ---------- */
+    .ov-reveal {{
+        opacity: 0 !important;
+        transform: translateY(18px) scale(0.995) !important;
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .ov-reveal.ov-in {{
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }}
+
+    /* ---------- Motion layer: pointer tilt (class driven by JS) ---------- */
+    .ov-tilt {{ transform-style: preserve-3d; }}
+    [data-testid="stKey-ov_class_gallery"] [data-testid="stImage"].ov-tilt {{
+        transition: transform 0.12s ease-out, box-shadow 0.3s ease;
+    }}
+    [data-testid="stVerticalBlockBorderWrapper"].ov-tilt {{
+        transition: transform 0.15s ease-out, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }}
+    [data-testid="stKey-ov_class_gallery"] [data-testid="stImage"]:hover {{
+        box-shadow: var(--ov-shadow), 0 0 0 1px var(--ov-border-strong), 0 14px 34px rgba(29, 111, 184, 0.22);
+    }}
+
+    /* ---------- Motion layer: upload-zone scan sweep + pulse ring ---------- */
+    [data-testid="stFileUploaderDropzone"] {{
+        position: relative;
+        animation: ovDropPulse 3.2s ease-in-out infinite;
+    }}
+    [data-testid="stFileUploaderDropzone"]::before {{
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(115deg, transparent 32%, rgba(29, 111, 184, 0.08) 46%, rgba(255, 255, 255, 0.45) 50%, rgba(29, 111, 184, 0.08) 54%, transparent 68%);
+        background-size: 260% 100%;
+        background-position: 130% 0;
+        animation: ovDropSheen 3.8s ease-in-out infinite;
+    }}
+    @keyframes ovDropSheen {{
+        0% {{ background-position: 130% 0; }}
+        55%, 100% {{ background-position: -130% 0; }}
+    }}
+    @keyframes ovDropPulse {{
+        0%, 100% {{ box-shadow: 0 0 0 0 rgba(29, 111, 184, 0); }}
+        50% {{ box-shadow: 0 0 0 4px rgba(29, 111, 184, 0.07), 0 10px 24px rgba(29, 111, 184, 0.10); }}
+    }}
+
+    /* ---------- Motion layer: richer progress bars (sweep + glow) ---------- */
+    .stProgress > div > div > div {{
+        position: relative;
+        box-shadow: 0 0 10px rgba(14, 149, 148, 0.35);
+    }}
+    .stProgress > div > div > div::after {{
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.50) 50%, transparent 70%);
+        background-size: 250% 100%;
+        background-position: 130% 0;
+        animation: ovBarSweep 2.2s linear infinite;
+    }}
+    @keyframes ovBarSweep {{
+        from {{ background-position: 130% 0; }}
+        to {{ background-position: -130% 0; }}
+    }}
+
+    /* ---------- Motion layer: alert entrance + waiting-state breathing ---------- */
+    [data-testid="stAlert"] {{
+        animation: ovFadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }}
+    [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {{
+        animation: ovAlertBreath 3.4s ease-in-out infinite;
+    }}
+    @keyframes ovAlertBreath {{
+        0%, 100% {{ box-shadow: 0 0 0 0 rgba(29, 111, 184, 0); }}
+        50% {{ box-shadow: 0 0 0 4px rgba(29, 111, 184, 0.08); }}
+    }}
+
+    /* ---------- Motion layer: zero-height host for the injected script ---------- */
+    [data-testid="stKey-ov_motion_host"] {{
+        height: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+        line-height: 0;
+    }}
+    [data-testid="stKey-ov_motion_host"] iframe {{
+        display: block;
+    }}
+
     /* ---------- Respect reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {{
         *, *::before, *::after {{
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
+        }}
+        /* Scroll-reveal must never hide content for reduced-motion users. */
+        .ov-reveal {{
+            opacity: 1 !important;
+            transform: none !important;
         }}
     }}
 

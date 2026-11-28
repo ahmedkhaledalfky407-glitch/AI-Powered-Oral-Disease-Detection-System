@@ -21,9 +21,15 @@ try:
 except ModuleNotFoundError:
     from components.styles import inject_styles, render_loading_splash
 
+try:
+    from app.components.motion import inject_motion
+except ModuleNotFoundError:
+    from components.motion import inject_motion
+
 st.set_page_config(page_title="Oral Vision", page_icon=":material/medical_services:", layout="wide")
 
 inject_styles()
+inject_motion()
 render_loading_splash()
 
 render_sidebar()
