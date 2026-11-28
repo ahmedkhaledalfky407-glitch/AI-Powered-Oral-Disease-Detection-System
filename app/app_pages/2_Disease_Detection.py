@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 from PIL import Image
@@ -9,6 +11,7 @@ from app.components.footer import render_footer
 from app.components.header import render_page_header
 from app.components.section import render_section_header
 from app.utils.image_utils import resize_for_display
+from app.utils.media import media_image
 from app.utils.preprocessing import preprocess_and_time, load_image_to_array
 from app.utils.prediction import build_model_from_catalog, predict_with_model
 
@@ -101,5 +104,23 @@ if uploaded_file is not None:
 else:
     st.space("medium")
     st.info("Upload an image to begin inference.", icon=":material/upload:")
+
+st.space("medium")
+
+IMG_DIR = Path(__file__).resolve().parents[1] / "assets" / "img"
+CLASS_GALLERY = [
+    ("class_calculus.jpg", "Calculus"),
+    ("class_caries.jpg", "Caries"),
+    ("class_gingivitis.jpg", "Gingivitis"),
+    ("class_ulcers.jpg", "Ulcers"),
+    ("class_discoloration.jpg", "Tooth Discoloration"),
+    ("class_hypodontia.jpg", "Hypodontia"),
+]
+with st.container(key="ov_class_gallery"):
+    gallery_cols = st.columns(len(CLASS_GALLERY))
+    for gallery_col, (gallery_img, gallery_label) in zip(gallery_cols, CLASS_GALLERY):
+        with gallery_col:
+            st.image(media_image(IMG_DIR / gallery_img), width="stretch")
+            st.caption(gallery_label)
 
 render_footer()

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import streamlit as st
 
 from app.components.cards import render_highlight_card
@@ -7,6 +9,9 @@ from app.components.footer import render_footer
 from app.components.header import render_page_header
 from app.components.section import render_section_header
 from app.utils.helpers import load_dataset_summary, load_project_overview
+from app.utils.media import media_image
+
+IMG_DIR = Path(__file__).resolve().parents[1] / "assets" / "img"
 
 overview = load_project_overview()
 dataset = load_dataset_summary()
@@ -17,6 +22,9 @@ render_page_header(
     icon="health_and_safety",
     badges=[("6 disease classes", "blue"), ("12,320 images", "green"), ("Milestone 5", "violet")],
 )
+
+with st.container(key="ov_hero_media"):
+    st.image(media_image(IMG_DIR / "hero_home.jpg"), width="stretch")
 
 with st.container(horizontal=True):
     st.metric("Dataset images", overview["dataset_images"], border=True)
@@ -34,6 +42,8 @@ render_section_header(
 col1, col2 = st.columns([1.5, 1], vertical_alignment="center")
 with col1:
     with st.container(border=True):
+        with st.container(key="ov_mission_media"):
+            st.image(media_image(IMG_DIR / "mission_ai.jpg"), width="stretch")
         st.markdown(overview["summary"])
         st.space("small")
         for bullet in overview["highlights"]:

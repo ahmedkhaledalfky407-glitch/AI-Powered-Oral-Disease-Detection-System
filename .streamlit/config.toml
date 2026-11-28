@@ -27,7 +27,7 @@ chartSequentialColors = ["#F0F7FB", "#DCEBF6", "#B9D6EE", "#8AB9E0", "#5B97CC", 
 
 [theme.light]
 primaryColor = "#1D6FB8"
-backgroundColor = "#F7FAFC"
+backgroundColor = "#EDF3F7"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#17323E"
 linkColor = "#1D6FB8"
@@ -54,11 +54,11 @@ violetTextColor = "#57449E"
 grayBackgroundColor = "#EDF1F4"
 grayTextColor = "#47586A"
 dataframeBorderColor = "#DCE8EF"
-dataframeHeaderBackgroundColor = "#EFF5F8"
+dataframeHeaderBackgroundColor = "#E9F1F6"
 
 [theme.light.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F5F8"
+backgroundColor = "#F4F8FB"
+secondaryBackgroundColor = "#E7F0F6"
 textColor = "#17323E"
 borderColor = "#DCE8EF"
 primaryColor = "#1D6FB8"

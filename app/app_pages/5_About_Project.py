@@ -1,17 +1,25 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import streamlit as st
 
 from app.components.cards import render_info_card
 from app.components.footer import render_footer
 from app.components.header import render_page_header
 from app.components.section import render_section_header
+from app.utils.media import media_image
+
+IMG_DIR = Path(__file__).resolve().parents[1] / "assets" / "img"
 
 render_page_header(
     title="About the project",
     subtitle="A clear explanation of the methodology behind the AI-powered oral disease detection system.",
     icon="info",
 )
+
+with st.container(key="ov_about_media"):
+    st.image(media_image(IMG_DIR / "about_banner.jpg"), width="stretch")
 
 render_section_header(
     "Pipeline",
