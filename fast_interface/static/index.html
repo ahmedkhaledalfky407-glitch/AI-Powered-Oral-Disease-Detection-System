@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oral Disease Detection — Fast Interface</title>
+<style>
+  :root{
+    --navy:#0b2545; --ink:#13315c; --teal:#0e7c7b; --teal2:#14b8a6;
+    --mut:#5b6b82; --line:#dbe5ee; --card:#fff; --soft:#eef6f6;
+    --ok:#15803d; --okbg:#e8f7ee; --bad:#b91c1c; --badbg:#fdecec;
+    --warn:#b45309; --warnbg:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:#f4f8fb;color:var(--ink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+  .hero{background:linear-gradient(120deg,var(--navy),var(--ink) 45%,var(--teal));border-radius:20px;
+    padding:30px 34px;color:#fff;box-shadow:0 12px 30px rgba(11,37,69,.25);margin-bottom:20px}
+  .hero h1{margin:0 0 6px;font-size:2rem}
+  .hero p{margin:0 0 14px;color:#d7e6f5}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:4px 12px;font-size:.8rem;margin-right:8px;font-weight:600}
+  h2{font-size:1.25rem;margin:22px 0 4px}
+  .sub{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+    box-shadow:0 3px 10px rgba(11,37,69,.05)}
+  .card .name{font-weight:800;margin-bottom:8px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+  .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)}
+  .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700}
+  .pill.ok{background:var(--okbg);color:var(--ok)} .pill.bad{background:var(--badbg);color:var(--bad)}
+  .card .note{color:var(--mut);font-size:.85rem;margin-top:8px}
+  .notice{border-radius:16px;padding:18px 20px;border:1px solid;margin-top:14px}
+  .notice h4{margin:0 0 8px} .notice p{margin:0 0 8px;line-height:1.55;font-size:.94rem}
+  .notice.warn{background:var(--warnbg);border-color:#f2d5a0;color:#6b4e12}
+  .notice.ok{background:var(--okbg);border-color:#bfe6cc;color:#14532d}
+  .notice.info{background:var(--soft);border-color:#c8e6e3}
+  .drop{border:1.5px dashed var(--teal2);border-radius:16px;background:#fff;padding:22px;text-align:center}
+  .drop input{margin-top:8px}
+  .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .cols img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+  .checks{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .checks .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .checks .row:last-child{border-bottom:none}
+  .checks .k{color:var(--mut);font-weight:600} .checks .v{font-weight:700;text-align:right}
+  .passed{color:var(--ok);font-weight:700;margin-top:10px}
+  button{background:linear-gradient(120deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:12px;
+    font-weight:700;padding:.6rem 1.5rem;cursor:pointer;font-size:1rem}
+  select{padding:.5rem;border-radius:10px;border:1px solid var(--line);margin-right:10px}
+  .chip{display:inline-block;background:var(--soft);border:1px solid #c8e6e3;border-radius:999px;
+    padding:5px 13px;margin:0 8px 8px 0;font-weight:600;font-size:.88rem}
+  .bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2))}
+  footer{color:var(--mut);font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🦷 AI-Powered Oral Disease Detection</h1>
+    <p>Fast interface — same project logic, a fraction of the startup weight.
+       Upload an oral image, verify it against the model's input contract, and run
+       real inference when a trained model is available.</p>
+    <span class="badge">Research prototype</span>
+    <span class="badge">EfficientNetB0 · 6 classes</span>
+    <span class="badge">Input contract 224 × 224 × 3</span>
+    <span class="badge" id="readyBadge">Checking status…</span>
+  </div>
+
+  <h2>1 · Model status</h2>
+  <p class="sub">Live status from the project's own model discovery. Nothing is assumed —
+     it reflects the files actually present in <b>models/</b>.</p>
+  <div class="grid" id="modelGrid"></div>
+  <div id="statusNotice"></div>
+
+  <h2>2 · Upload an oral image</h2>
+  <p class="sub">PNG, JPG, JPEG or WEBP. The image is checked against the same input contract used in training.</p>
+  <div class="drop">
+    <div>Choose an oral image to check</div>
+    <input type="file" id="file" accept=".png,.jpg,.jpeg,.webp">
+  </div>
+
+  <div id="checkBlock" style="display:none">
+    <h2>3 · Image checks</h2>
+    <div class="cols">
+      <div><img id="preview" alt="Uploaded image"></div>
+      <div>
+        <div class="checks" id="checks"></div>
+        <div class="passed">✅ Image received and passed the input checks.</div>
+      </div>
+    </div>
+
+    <h2>4 · Detection result</h2>
+    <div id="predictBlock"></div>
+  </div>
+
+  <h2>Classes the trained model was built for</h2>
+  <div id="classes"></div>
+
+  <footer>Source: artifacts/class_mapping.json · Architecture: EfficientNetB0 ·
+    Research / educational prototype — not a medical diagnosis. Always consult a qualified dentist or physician.</footer>
+</div>
+
+<script>
+let STATUS = null, FILE = null;
+
+async function loadStatus(){
+  STATUS = await (await fetch('/api/status')).json();
+  document.getElementById('readyBadge').textContent =
+    STATUS.detection_ready ? '🟢 Detection ready' : '🔴 Detection unavailable — see status below';
+  document.getElementById('modelGrid').innerHTML = STATUS.models.map(m => `
+    <div class="card">
+      <div class="name"><span class="dot ${m.available?'ok':'bad'}"></span>${m.name}</div>
+      <span class="pill ${m.available?'ok':'bad'}">${m.available?'Available':'Unavailable'}</span>
+      <div class="note">${m.available?'Trained file found in <b>models/</b>.':'No trained file in <b>models/</b>.'}</div>
+    </div>`).join('');
+  const n = document.getElementById('statusNotice');
+  if (STATUS.detection_ready){
+    n.innerHTML = `<div class="notice ok"><h4>✅ Detection is ready</h4>
+      <p>A trained model file was found and TensorFlow is installed. You can run real detection in step 4.</p></div>`;
+  } else {
+    n.innerHTML = `<div class="notice warn"><h4>⚠️ Detection is currently unavailable</h4>
+      <p>${STATUS.reasons.join('; ')}.</p>
+      <p><b>To enable it:</b> place the trained model file (e.g. the EfficientNetB0 *.keras produced by
+      notebooks/03_Model_Training.ipynb) into a models/ folder at the repository root and install
+      TensorFlow (pip install tensorflow). The upload and image checks work either way;
+      no result is shown without a real trained model.</p></div>`;
+  }
+  document.getElementById('classes').innerHTML =
+    STATUS.classes.map(c => `<span class="chip">${c}</span>`).join('');
+  renderPredictBlock();
+}
+
+function renderPredictBlock(){
+  const b = document.getElementById('predictBlock');
+  if (!STATUS) { b.innerHTML=''; return; }
+  if (!STATUS.detection_ready){
+    b.innerHTML = `<div class="notice info"><h4>No result can be produced right now</h4>
+      <p>The trained model is not available in this repository (see step 1).
+      This interface deliberately does not invent a result.</p></div>`;
+    return;
+  }
+  const opts = STATUS.available_model_ids.map(id => `<option>${id}</option>`).join('');
+  b.innerHTML = `<select id="modelSel">${opts}</select>
+    <button id="runBtn">Run detection</button><div id="predOut" style="margin-top:14px"></div>`;
+  document.getElementById('runBtn').onclick = runPredict;
+}
+
+async function runPredict(){
+  const out = document.getElementById('predOut');
+  out.textContent = 'Running inference with the trained model…';
+  const fd = new FormData();
+  fd.append('file', FILE);
+  fd.append('model_id', document.getElementById('modelSel').value);
+  const r = await fetch('/api/predict', {method:'POST', body: fd});
+  const d = await r.json();
+  if (!r.ok){ out.innerHTML = `<div class="notice warn"><p>${d.error || 'Prediction failed.'}</p></div>`; return; }
+  const top = d.top_predictions.map(([label, score]) => `
+    <div>${label}: ${(score*100).toFixed(2)}%</div>
+    <div class="bar"><i style="width:${(score*100).toFixed(1)}%"></i></div>`).join('');
+  out.innerHTML = `<div class="card">
+      <div class="name">Predicted class (model output): ${d.predicted_label}</div>
+      <div>Confidence: ${(d.confidence*100).toFixed(2)}% · Inference: ${d.inference_ms} ms · Preprocessing: ${d.preprocessing_ms} ms</div>
+      <div style="margin-top:10px"><b>Top-3</b>${top}</div>
+      <div class="note">${d.disclaimer} Model source: ${d.model_source}</div>
+    </div>`;
+}
+
+document.getElementById('file').addEventListener('change', async (e) => {
+  FILE = e.target.files[0];
+  if (!FILE) return;
+  document.getElementById('preview').src = URL.createObjectURL(FILE);
+  const fd = new FormData(); fd.append('file', FILE);
+  const d = await (await fetch('/api/check', {method:'POST', body: fd})).json();
+  const rows = [
+    ['File', d.file], ['Size', `${d.width} × ${d.height} px`],
+    ['Channels', `RGB (${d.channels})`], ['Model input preview', d.model_input],
+    ['Pixel mean / std', `${d.pixel_mean} / ${d.pixel_std}`],
+  ];
+  document.getElementById('checks').innerHTML =
+    rows.map(([k,v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  document.getElementById('checkBlock').style.display = 'block';
+});
+
+loadStatus();
+</script>
+</body>
+</html>
