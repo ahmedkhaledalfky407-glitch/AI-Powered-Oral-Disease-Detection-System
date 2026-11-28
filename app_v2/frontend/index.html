@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OralScan Clinic — Oral Disease Detection</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 3C9 3 8.6 5 6.6 5 4.4 5 3 6.8 3 9.2c0 4.9 2.2 11.8 4.1 11.8 1.6 0 1.3-4.6 4.9-4.6s3.3 4.6 4.9 4.6C18.8 21 21 14.1 21 9.2 21 6.8 19.6 5 17.4 5 15.4 5 15 3 12 3Z" fill="#fff"/></svg>
+    </div>
+    <div>
+      <h1>OralScan <span>Clinic</span></h1>
+      <p>AI-assisted oral disease screening · EfficientNet · 6 conditions</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <svg class="pulse" viewBox="0 0 120 24" width="110" height="22" aria-hidden="true"><polyline points="0,12 30,12 38,4 46,20 54,12 82,12 90,7 96,17 102,12 120,12" fill="none" stroke="#1d6fb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="readyPill" class="pill pill-warn"><span class="dot"></span><span id="readyPillText">Checking clinic status…</span></div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="col">
+    <div class="card">
+      <div class="card-head">
+        <span class="step-badge">1</span>
+        <div><h2>Patient image</h2><p>Drop an intra-oral photo to begin the screening.</p></div>
+      </div>
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload an oral image">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1d6fb8" stroke-width="1.6"><path d="M12 16V5m0 0 4 4m-4-4L8 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17" stroke-linecap="round"/></svg>
+        <p class="dz-title">Drag &amp; drop the image here</p>
+        <p class="dz-sub">or click to browse · JPG / PNG · up to 12 MB</p>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </div>
+      <figure id="previewWrap" class="preview" hidden>
+        <img id="previewImg" alt="Uploaded oral image preview">
+        <figcaption id="previewName"></figcaption>
+      </figure>
+      <div class="actions">
+        <button id="inspectBtn" class="btn btn-ghost" disabled>Inspect image</button>
+        <button id="predictBtn" class="btn btn-primary" disabled>Run screening</button>
+      </div>
+      <p id="actionHint" class="hint">Select an image first.</p>
+    </div>
+
+    <div class="card" id="inspectCard" hidden>
+      <div class="card-head">
+        <span class="step-badge">2</span>
+        <div><h2>Image check</h2><p>Verified against the model input contract.</p></div>
+      </div>
+      <dl id="inspectGrid" class="check-grid"></dl>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card">
+      <div class="card-head">
+        <span class="step-badge">3</span>
+        <div><h2>Screening result</h2><p>Shown only when a trained model actually ran.</p></div>
+      </div>
+      <div id="resultPanel" class="result-idle">
+        <p>No screening yet. Upload an image, inspect it, then run the screening.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="step-badge alt">✚</span>
+        <div><h2>Clinic models</h2><p>Live status, read from the server — never assumed.</p></div>
+      </div>
+      <ul id="modelList" class="model-list"></ul>
+      <div class="field">
+        <label for="modelSelect">Screening model</label>
+        <select id="modelSelect"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="step-badge alt">✚</span>
+        <div><h2>Conditions covered</h2><p>The six classes the model was trained on.</p></div>
+      </div>
+      <div id="classGrid" class="class-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p><strong>Research prototype.</strong> Output is a model prediction, not a medical diagnosis. Always consult a qualified dentist.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
