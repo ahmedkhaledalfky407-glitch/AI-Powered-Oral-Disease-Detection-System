@@ -1,0 +1,8 @@
+# App V2 — minimal stack (same lightness principle as fast_interface).
+# TensorFlow is intentionally NOT listed: it is only needed for live
+# inference, and the app reports its absence honestly instead of failing.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+numpy>=1.26
+Pillow>=10.3
