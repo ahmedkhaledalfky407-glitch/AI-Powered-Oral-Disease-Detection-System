@@ -13,18 +13,18 @@ def inject_styles() -> None:
     st.html(f"""
     <style>
     :root {{
-        --ov-bg: #0B1220;
-        --ov-bg-deep: #080E1A;
-        --ov-card: #131E30;
-        --ov-card-hover: #182542;
-        --ov-border: #24304A;
-        --ov-border-strong: #33507A;
-        --ov-text: #E2E8F0;
-        --ov-muted: #94A3B8;
-        --ov-primary: #42A5F5;
-        --ov-primary-soft: #90CAF9;
-        --ov-glow: rgba(66, 165, 245, 0.18);
-        --ov-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        --ov-bg: #F7FAFC;
+        --ov-bg-deep: #EFF5F8;
+        --ov-card: #FFFFFF;
+        --ov-card-hover: #F0F7FB;
+        --ov-border: #DCE8EF;
+        --ov-border-strong: #B9CFDE;
+        --ov-text: #17323E;
+        --ov-muted: #5B7284;
+        --ov-primary: #1D6FB8;
+        --ov-primary-soft: #2E86C9;
+        --ov-glow: rgba(29, 111, 184, 0.14);
+        --ov-shadow: 0 10px 30px rgba(23, 50, 62, 0.12);
     }}
 
     /* ---------- Clear, readable base typography ---------- */
@@ -58,7 +58,7 @@ def inject_styles() -> None:
             linear-gradient(180deg, var(--ov-bg) 0%, var(--ov-bg-deep) 120%) fixed;
     }}
     [data-testid="stHeader"] {{
-        background: rgba(11, 18, 32, 0.85);
+        background: rgba(255, 255, 255, 0.88);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--ov-border);
@@ -95,7 +95,7 @@ def inject_styles() -> None:
         height: 380px;
         top: -120px;
         left: -100px;
-        background: rgba(66, 165, 245, 0.18);
+        background: rgba(29, 111, 184, 0.13);
         animation: ovDrift1 6s ease-in-out infinite alternate;
     }}
     .ov-splash::after {{
@@ -103,7 +103,7 @@ def inject_styles() -> None:
         height: 320px;
         bottom: -110px;
         right: -80px;
-        background: rgba(144, 202, 249, 0.12);
+        background: rgba(91, 155, 213, 0.10);
         animation: ovDrift2 7s ease-in-out infinite alternate;
     }}
     @keyframes ovDrift1 {{
@@ -120,11 +120,11 @@ def inject_styles() -> None:
         width: 78px;
         height: 78px;
         border-radius: 22px;
-        background: linear-gradient(135deg, #42A5F5, #0D47A1);
+        background: linear-gradient(135deg, #2E86C9, #1D6FB8);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 0 1px rgba(144, 202, 249, 0.25), 0 12px 40px rgba(21, 101, 192, 0.45);
+        box-shadow: 0 0 0 1px rgba(29, 111, 184, 0.18), 0 12px 40px rgba(29, 111, 184, 0.28);
     }}
     .ov-splash-logo svg {{
         position: relative;
@@ -135,7 +135,7 @@ def inject_styles() -> None:
         position: absolute;
         inset: -10px;
         border-radius: 30px;
-        border: 2px solid rgba(66, 165, 245, 0.35);
+        border: 2px solid rgba(29, 111, 184, 0.30);
         animation: ovRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }}
     @keyframes ovRing {{
@@ -146,7 +146,7 @@ def inject_styles() -> None:
         font-size: 1.55rem;
         font-weight: 800;
         letter-spacing: -0.02em;
-        background: linear-gradient(120deg, #90CAF9, #42A5F5);
+        background: linear-gradient(120deg, #2E86C9, #1D6FB8);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -215,7 +215,7 @@ def inject_styles() -> None:
         background: var(--ov-card);
         border: 1px solid var(--ov-border);
         border-radius: 14px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 1px 3px rgba(23, 50, 62, 0.08);
         transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }}
     [data-testid="stVerticalBlockBorderWrapper"]:hover {{
@@ -231,7 +231,7 @@ def inject_styles() -> None:
         border: 1px solid var(--ov-border);
         border-radius: 14px;
         padding: 1rem 1.2rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 1px 3px rgba(23, 50, 62, 0.08);
         transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
         cursor: pointer;
     }}
