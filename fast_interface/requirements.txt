@@ -1,0 +1,11 @@
+# Minimal stack for the fast interface — deliberately excludes the heavy
+# analysis/plotting packages in the root requirements.txt (pandas,
+# matplotlib, seaborn, plotly, scikit-learn) that this interface never uses.
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+numpy>=1.26
+pillow>=10.0
+# TensorFlow is intentionally NOT included: it is only needed for real
+# inference, and only together with a trained model file in models/.
+# Install it separately to enable detection:  pip install tensorflow
