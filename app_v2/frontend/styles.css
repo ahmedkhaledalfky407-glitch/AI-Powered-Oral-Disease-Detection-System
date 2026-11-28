@@ -1,0 +1,146 @@
+/* OralScan Clinic — App V2 visual identity (2026-11-28)
+   Clean clinical theme: fresh white surfaces, medical blue, calm green/amber/
+   red status colors, "plus" motifs and a pulse line. Deliberately unlike the
+   previous navy->teal gradient design. */
+:root{
+  --paper:#f4f8fa;
+  --panel:#ffffff;
+  --ink:#182430;
+  --muted:#61758a;
+  --line:#dfe9ef;
+  --blue:#1d6fb8;
+  --blue-deep:#14568f;
+  --blue-soft:#e9f3fb;
+  --green:#1f9d66;
+  --green-soft:#e6f6ee;
+  --amber:#b97e10;
+  --amber-soft:#fdf3e0;
+  --red:#cf3f3f;
+  --red-soft:#fdeeee;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,50,80,.05),0 10px 28px -18px rgba(20,50,80,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 1px 1px, #dde8ee 1px, transparent 0) 0 0/26px 26px,
+    var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+}
+/* ---------- top bar ---------- */
+.topbar{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 28px;position:sticky;top:0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:48px;height:48px;border-radius:14px;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);
+}
+.brand h1{font-size:22px;margin:0;letter-spacing:-.02em;font-weight:800}
+.brand h1 span{color:var(--blue)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.topbar-right{display:flex;align-items:center;gap:18px}
+.pulse{opacity:.75}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;
+}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.pill-ok{background:var(--green-soft);color:#0d6e44;border-color:#bfe8d2}
+.pill-ok .dot{background:var(--green)}
+.pill-warn{background:var(--amber-soft);color:#8a5d06;border-color:#f0ddae}
+.pill-warn .dot{background:var(--amber)}
+/* ---------- layout & cards ---------- */
+.layout{
+  width:min(1180px,100%);margin:0 auto;padding:24px 20px 8px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;flex:1;
+}
+@media (max-width:920px){.layout{grid-template-columns:1fr}.pulse{display:none}}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.card-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.card-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card-head p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.step-badge{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.step-badge.alt{background:var(--blue-soft);color:var(--blue);font-size:16px}
+/* ---------- dropzone ---------- */
+.dropzone{
+  border:2px dashed #a9cbe8;border-radius:14px;background:#fbfdff;
+  padding:30px 18px;text-align:center;cursor:pointer;transition:.15s;
+}
+.dropzone:hover,.dropzone:focus-visible{border-color:var(--blue);background:var(--blue-soft);outline:none}
+.dropzone.dragover{border-color:var(--blue);background:var(--blue-soft);transform:scale(1.01)}
+.dz-title{margin:10px 0 2px;font-weight:700;font-size:15px}
+.dz-sub{margin:0;color:var(--muted);font-size:12.5px}
+.preview{margin:16px 0 0;text-align:center}
+.preview img{max-width:100%;max-height:300px;border-radius:12px;border:1px solid var(--line)}
+.preview figcaption{margin-top:8px;color:var(--muted);font-size:12.5px;word-break:break-all}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{
+  appearance:none;border-radius:11px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:.15s;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--blue-deep)}
+.btn-ghost{background:#fff;border-color:#bcd6ee;color:var(--blue-deep)}
+.btn-ghost:hover:not(:disabled){background:var(--blue-soft)}
+.hint{margin:10px 0 0;color:var(--muted);font-size:12.5px}
+/* ---------- checks ---------- */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0}
+.check-grid div{background:#fbfdff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.check-grid dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.check-grid dd{margin:3px 0 0;font-weight:700;font-size:14px}
+/* ---------- models & classes ---------- */
+.model-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.model-list li{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;
+  padding:10px 13px;background:#fbfdff;
+}
+.model-list .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.dot-on{background:var(--green)} .dot-off{background:var(--red)}
+.model-list .mname{font-weight:700;font-size:14px}
+.model-list .mfile{color:var(--muted);font-size:12px;margin-left:auto;text-align:right;word-break:break-all}
+.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.tag-on{background:var(--green-soft);color:#0d6e44}
+.tag-off{background:var(--red-soft);color:#9c2b2b}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.field select{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  font-size:14px;background:#fff;color:var(--ink);
+}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.class-chip{
+  border:1px solid var(--line);background:var(--blue-soft);border-radius:11px;padding:10px 12px;
+  font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;
+}
+.class-chip .plus{color:var(--blue);font-weight:900}
+/* ---------- result ---------- */
+.result-idle{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.result-blocked{background:var(--amber-soft);border:1px solid #f0ddae;border-radius:12px;padding:16px 18px}
+.result-blocked h3{margin:0 0 8px;color:#8a5d06;font-size:15px}
+.result-blocked ul{margin:0;padding-left:18px;color:#6d4c08;font-size:13.5px}
+.result-error{background:var(--red-soft);border:1px solid #f3c2c2;border-radius:12px;padding:16px 18px;color:#9c2b2b;font-size:14px}
+.result-ok .rlabel{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.result-ok .rname{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:2px 0 2px}
+.result-ok .rconf{color:var(--blue-deep);font-weight:800;font-size:15px;margin-bottom:14px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 52px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bar-row .blabel{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:10px;border-radius:99px;background:#edf2f6;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:#9db8cc;transition:width .5s ease}
+.bar-row.top .bar-fill{background:var(--blue)}
+.bar-row.top .blabel{font-weight:800}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
+.result-meta{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.footer{padding:14px 20px 22px;text-align:center;color:var(--muted);font-size:12.5px}
+.footer strong{color:var(--ink)}
